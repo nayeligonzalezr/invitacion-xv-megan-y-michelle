@@ -4,7 +4,7 @@ export const invitationInfo = {
   eventType: 'Nuestros XV años',
   date: {
     // Hora de Hidalgo. El contador usa el mismo instante en cualquier país.
-    iso: '2027-02-06T19:00:00-06:00',
+    iso: '2027-02-06T18:15:00-06:00',
     timeZone: 'America/Mexico_City',
   },
   music: 'audio/music.mp3',
