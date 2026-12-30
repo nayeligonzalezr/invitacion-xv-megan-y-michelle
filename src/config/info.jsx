@@ -29,11 +29,11 @@ export const invitationInfo = {
   dressCode: { type: 'Formal', tones: 'Tonalidades obscuras' },
   album: [
     { file: 'imagen1.jpg', caption: 'Desde pequeñas' },
-    { file: 'imagen2.jpg', caption: 'De la mano' },
+    { file: 'imagen2.jpg', caption: 'Nuestra Infancia' },
     { file: 'imagen3.jpg', caption: 'Entre risas' },
     { file: 'imagen4.jpg', caption: 'Las dos, siempre' },
-    { file: 'imagen5.jpg', caption: 'Mil sueños' },
-    { file: 'imagen6.jpg', caption: 'Nuestros quince' },
+    { file: 'imagen5.jpg', caption: 'Crenciendo Juntas' },
+    { file: 'imagen6.jpg', caption: 'Hermanas' },
   ],
   attendance: {
     whatsappNumber: '525578501882',
