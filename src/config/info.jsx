@@ -14,7 +14,7 @@ export const invitationInfo = {
   ],
   parents: {
     title: 'Nuestros papás',
-    names: ['Jessica Salgado', 'Miguel Lagarde'],
+    names: ['Jessica Salgado Garcia', 'Miguel Lagarde Molina'],
   },
   godparents: {
     title: 'Nuestros padrinos',
