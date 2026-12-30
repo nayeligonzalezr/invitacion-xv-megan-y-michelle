@@ -1,0 +1,44 @@
+@import '@fontsource/pinyon-script/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/montserrat/latin-600.css';
+
+:root {
+  --paper: #fffbfd;
+  --pearl: #fff5f9;
+  --blush: #fbd9e6;
+  --pink: #f7bfd5;
+  --rose: #97455f;
+  --ink: #524b53;
+  --silver: #a29ea6;
+  --petal: #e793b1;
+  --script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: Montserrat, Arial, sans-serif;
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--blush);
+  -webkit-text-size-adjust: 100%;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+
+* {box-sizing: border-box}
+body,h1,h2,h3,p {margin: 0}
+button,a {font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation}
+button {padding: 0; border: 0; background: none; cursor: pointer}
+a {text-decoration: none}
+img,svg {display: block; max-width: 100%}
+button:focus-visible,a:focus-visible {outline: 2px solid var(--rose); outline-offset: 5px}
+::selection {color: #5d3947; background: #f9cfe0}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {scroll-behavior: auto}
+  *,*::before,*::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

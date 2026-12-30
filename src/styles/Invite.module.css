@@ -1,0 +1,894 @@
+/* Papelería, controles y adornos comunes */
+.page {
+  --sheet: 1080px;
+  --outer: clamp(14px, 3.6vw, 55px);
+  --curve: clamp(48px, 8vw, 100px);
+  --shadow: 0 15px 38px #8057691a, 0 4px 9px #80576909;
+  --ease: cubic-bezier(.2,.78,.24,1);
+  isolation: isolate;
+  position: relative;
+  padding: var(--outer) var(--outer) 32px;
+  overflow: clip;
+  text-align: center;
+  font-size: clamp(21px, 2.4vw, 26px);
+  line-height: 1.4;
+}
+.intro,.details {position: relative; width: min(100%,var(--sheet)); margin-inline: auto}
+.details {outline: none; scroll-margin-top: 0}
+.pearls {position: absolute; inset: 0; pointer-events: none; z-index: -1; overflow: hidden}
+.pearls.ambient {position: fixed}
+.pearls i {
+  position: absolute;
+  background: var(--petal);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  opacity: .65;
+  animation: float 9s ease-in-out infinite;
+}
+.pearls i:nth-child(3n+1) {background: var(--silver)}
+.pearls i:nth-child(3n+2) {background: var(--pink)}
+.ambient i:nth-child(3n+2) {background: var(--paper)}
+.musicDock {
+  position: fixed;
+  z-index: 12;
+  right: max(18px, env(safe-area-inset-right));
+  top: max(16px, env(safe-area-inset-top));
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  pointer-events: none;
+}
+.musicDock small {
+  font-size: 17px;
+  padding: 6px 12px;
+  background: var(--paper);
+  border-radius: 16px;
+}
+.music,.action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  pointer-events: auto;
+  border-radius: 80px;
+  max-width: 100%;
+  transition: box-shadow .3s, transform .3s, background-color .3s;
+  box-shadow: 0 6px 19px #8b506722, 0 1px 4px #8b506710;
+  text-align: center;
+  font: 600 12px/1.4 var(--sans);
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+.music {
+  background: var(--paper);
+  gap: 9px;
+  color: var(--ink);
+  padding: 0 18px;
+  min-height: 46px;
+}
+.music svg:first-child {color: var(--rose); stroke-width: 1.95}
+.music[aria-pressed="true"] svg:first-child {animation: sway 2.6s ease-in-out infinite}
+.pauseOnly {display: none}
+.action {
+  min-height: 54px;
+  padding: 12px clamp(22px,3vw,34px);
+  gap: 12px;
+  background: var(--pink);
+  color: #613245;
+}
+.action svg {flex: none}
+.action:active,.print:active {transform: scale(.98)}
+@media (hover:hover) {
+  .action:hover,.music:hover {transform: translateY(-3px); box-shadow: 0 10px 22px #954e6a29}
+  .action:hover {background: #f5afc9}
+}
+@media (max-width: 1340px) {
+  .musicDock[data-compact="true"] .music {padding: 0; width: 46px; height: 46px}
+  .musicDock[data-compact="true"] .music span,
+  .musicDock[data-compact="true"] .music > svg:last-child,
+  .musicDock[data-compact="true"] .music[aria-pressed="true"] > svg:first-child {display: none}
+  .musicDock[data-compact="true"] .pauseOnly {display: block; color: var(--rose)}
+}
+.jewel {display: inline-flex; align-items: center; justify-content: center; gap: 7px; vertical-align: middle}
+.jewel i {display: block; height: 4px; width: 4px; border-radius: 50%; background: var(--silver)}
+.jewel i:nth-child(even) {width: 6px; height: 6px; background: var(--pink)}
+.jewel i:nth-child(3) {width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); background: var(--petal)}
+.scriptTitle,.sign {
+  font: 400 clamp(52px, 6.1vw, 77px)/1.16 var(--script);
+  color: var(--rose);
+  -webkit-text-stroke: .28px;
+  text-wrap: balance;
+}
+.smallCaps,.overline {
+  text-transform: uppercase;
+  font: 600 clamp(12px, 1.35vw, 15px)/1.45 var(--sans);
+  letter-spacing: .22em;
+  color: #665960;
+}
+.smallCaps {
+  display: inline-block;
+  border-radius: 60px;
+  padding: 9px 20px 9px calc(20px + .22em);
+  background: var(--blush);
+}
+.flourish {display: flex; align-items: center; justify-content: center; gap: 14px}
+.flourish i {height: 2px; width: min(13vw,84px); background: var(--pink); border-radius: 3px}
+.flourish .butterfly {width: 53px; transform: rotate(-9deg)}
+
+/* Portada. El arco se superpone a la tela del calendario al pasar de una sección a otra. */
+.intro {
+  z-index: 2;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 38px 38px 50% 50% / 38px 38px var(--curve) var(--curve);
+  box-shadow: var(--shadow);
+  background: var(--paper);
+}
+.cover {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: 1.06fr 1fr;
+  grid-template-areas: 'scene title' 'scene date';
+  justify-items: center;
+  align-content: center;
+  padding: clamp(32px,4vw,50px) 4% calc(var(--curve) * .88);
+  min-height: min(835px,calc(100svh - var(--outer) * 1.6));
+}
+.topFlowers,.bottomFlowers,.familySprig,.secondSprig,.endLeft,.endRight {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.topFlowers {width: 30%; left: -3%; top: -5%; z-index: 3; animation: blossom 1.25s both}
+.bottomFlowers {width: 26%; right: -2%; bottom: -3%; transform: rotate(180deg); z-index: 1; animation: blossom 1.35s .2s both}
+.titleBlock {grid-area: title; align-self: end; width: 100%; z-index: 2}
+.emblem {animation: rise .88s var(--ease) both}
+.crown {width: clamp(74px,7vw,90px); display: block; margin: 0 auto 5px; color: #847781}
+.overline {display: flex; align-items: center; justify-content: center; gap: 11px; padding-left: .25em; letter-spacing: .28em}
+.overline::before,.overline::after {content: ''; width: 5px; height: 5px; background: var(--petal); border-radius: 50%}
+.xv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: .015em 0 0;
+  font: 600 clamp(98px, 11vw, 138px)/.86 var(--serif);
+  letter-spacing: -.09em;
+  color: #cb7896;
+}
+.xv span {
+  font: 400 .56em/.9 var(--script);
+  display: inline-block;
+  letter-spacing: normal;
+  color: var(--rose);
+  margin: .35em 0 0 -.03em;
+  transform: rotate(-6deg);
+  animation: letter 1s .3s var(--ease) both;
+}
+.names {
+  margin-top: clamp(16px, 2.1vw, 24px);
+  font: 400 clamp(76px,8vw,93px)/.95 var(--signature, var(--script));
+  color: var(--rose);
+  -webkit-text-stroke: .4px;
+  animation: rise 1.05s .24s var(--ease) both;
+}
+.names > span {display: block}
+.names .and {
+  font-size: .41em;
+  display: flex;
+  justify-content: center;
+  gap: .44em;
+  align-items: center;
+  padding: 0 .07em 0 0;
+  line-height: .86;
+  margin: .1em auto .11em;
+  color: #81737e;
+  -webkit-text-stroke: .16px;
+}
+.and::before,.and::after {content: ''; width: .15em; height: .15em; border-radius: 50%; background: var(--pink); margin-top: .22em}
+.coverEnd {grid-area: date; align-self: start; z-index: 3; animation: rise .9s .55s var(--ease) both}
+.date {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px 15px;
+  width: clamp(325px, 33vw, 408px);
+  align-items: center;
+  margin: 18px auto 26px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+.date span {letter-spacing: .04em; font-size: clamp(21px,2.15vw,28px); text-transform: uppercase}
+.date b {font-size: clamp(68px,6.6vw,84px); font-weight: 600; line-height: .98; color: var(--rose)}
+.date em {
+  display: flex;
+  grid-column: 1/-1;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  font: 600 clamp(25px,2.45vw,30px)/1 var(--serif);
+  letter-spacing: .12em;
+  font-variant-numeric: lining-nums;
+}
+.scene {
+  grid-area: scene;
+  width: 106%;
+  max-width: none;
+  align-self: center;
+  aspect-ratio: 1 / .996;
+  margin: 7% 0 0;
+  isolation: isolate;
+  position: relative;
+  animation: enter 1.1s .28s var(--ease) both;
+}
+.arch {
+  position: absolute;
+  inset: 2% 10% 6%;
+  translate: 0 var(--offset,0px);
+  background: #fbd6e5;
+  border-radius: 50% 50% 47% 47% / 43% 43% 49% 49%;
+  overflow: hidden;
+}
+.garland {position: absolute; width: 100%; height: 100%; top: 0; left: 0; transform: scale(1.035,1.28)}
+.sisters {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  bottom: 3%;
+  z-index: 1;
+  filter: drop-shadow(0 12px 9px #8054661c);
+  animation: rise 1.18s .3s var(--ease) both;
+}
+.butterfly {display: block; width: 54px; pointer-events: none; filter: drop-shadow(0 5px 3px #8054672a)}
+.butterfly svg {width: 100%; overflow: visible}
+.wing {transform-origin: 49px 40px; animation: wingbeat 3.1s ease-in-out infinite}
+.flyLeft,.flySmall,.flyRight,.farewellButterfly,.dressFly,.kinButterfly {position: absolute; z-index: 2}
+.flyLeft {width: 17%; left: 8%; top: 34%; --angle: -27deg; animation: fly 10s ease-in-out infinite}
+.flyRight {width: 15%; top: 16%; right: 10%; --angle: 25deg; animation: fly 12.5s -5s ease-in-out infinite reverse}
+.flySmall {width: 8.5%; right: 27%; top: 32%; --angle: 18deg; animation: fly 9s -4s ease-in-out infinite}
+.flyRight .wing {animation-delay: -.7s; animation-duration: 2.5s}
+.flySmall .wing {animation-delay: -1.4s}
+.sparkles {position: absolute; inset: 0; pointer-events: none}
+.sparkles i {position: absolute; aspect-ratio: 1; background: #fff; border-radius: 50%; animation: glow 3.8s ease-in-out infinite}
+.sparkles i:nth-child(2n) {border-radius: 0; clip-path: polygon(50% 0,59% 40%,96% 50%,59% 60%,50% 100%,41% 60%,4% 50%,41% 40%)}
+.sparkles i:nth-child(3n) {background: #af9fac}
+.sparkles i:nth-child(5n) {background: #e788ad}
+.sparkles i:nth-child(4n+1) {width: 5px !important}
+
+/* Calendario y cuenta regresiva */
+.dateScene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.14fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: calc(var(--curve) + 68px) 7%;
+  margin-top: calc(-1 * var(--curve));
+  background: var(--blush);
+}
+.tulle {
+  position: absolute;
+  z-index: -1;
+  top: -63px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 126px);
+  object-fit: cover;
+  object-position: 50% 13%;
+  transform: translateY(var(--offset,0px));
+}
+.countdown .scriptTitle {margin-bottom: 21px; color: #853d57}
+.units {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; margin: auto}
+.units div {
+  padding: 21px 0;
+  border-radius: 58px;
+  background: var(--paper);
+  box-shadow: 0 6px 16px #75415611;
+}
+.units div:nth-child(even) {background: var(--pearl)}
+.units strong {
+  display: block;
+  font-size: clamp(42px,4.4vw,60px);
+  line-height: 1.1;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--rose);
+  animation: tick .42s var(--ease) both;
+}
+.units span {display: block; margin-top: 6px; font: 600 clamp(9px,.92vw,11px)/1.4 var(--sans); letter-spacing: .01em}
+.calendar {
+  background: rgb(255 250 252 / 65%);
+  padding: 34px 8% 32px;
+  border-radius: 60px 18px;
+  box-shadow: var(--shadow);
+  font-variant-numeric: lining-nums;
+}
+.calendar h2 {font-size: clamp(34px,3.4vw,42px); font-weight: 600; text-transform: capitalize; line-height: 1.1}
+.calendar h2 span {color: var(--rose)}
+.month {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  align-items: center;
+  width: 100%;
+  margin: 20px auto 0;
+  gap: 5px 0;
+  font-size: clamp(21px,2.2vw,26px);
+  font-weight: 600;
+}
+.month b {font: 600 13px/1.8 var(--sans); color: var(--rose)}
+.month span {position: relative; isolation: isolate; line-height: 1.4}
+.month svg {
+  position: absolute;
+  z-index: -1;
+  color: var(--pink);
+  width: min(100%,1.65em);
+  left: 50%;
+  top: 50%;
+  translate: -50% -49%;
+  animation: heartbeat 3s infinite;
+}
+
+/* La carta y las dos ramas de la familia */
+.family {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--curve));
+  background: var(--paper);
+  border-radius: 50% 50% 38px 38px / var(--curve) var(--curve) 38px 38px;
+  padding: calc(var(--curve) * .78) 6% 90px;
+  box-shadow: var(--shadow);
+}
+.tiara {width: 119px; margin: 0 auto 24px; color: #837580}
+.phrase {position: relative; margin: 0 auto 40px}
+.phrase p {font-size: clamp(24px,2.8vw,32px); font-style: italic; max-width: 23em; margin: auto; text-wrap: balance; line-height: 1.3}
+.phrase p+p {margin-top: .56em}
+.phrase .jewel {margin-top: 36px}
+.families {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 72px; position: relative}
+.group {position: relative}
+.group .scriptTitle {font-size: clamp(43px,4.6vw,59px); margin-bottom: 14px}
+.group p {font-size: clamp(22px,2.35vw,28px); line-height: 1.48; font-weight: 600}
+.familySprig,.secondSprig {width: 23%; z-index: -1}
+.familySprig {right: -10%; top: 8%; transform: scaleX(-1)}
+.secondSprig {left: -6%; bottom: -4%; transform: scaleY(-1)}
+.kinButterfly {width: 50px; left: calc(50% - 25px); top: 44%; --angle: -14deg; animation: fly 9s ease-in-out infinite}
+
+/* Datos de la fiesta */
+.occasion {position: relative; padding: clamp(45px,6vw,84px) 0 0}
+.reception {
+  position: relative;
+  box-shadow: var(--shadow);
+  background: var(--pearl);
+  padding: clamp(36px,5vw,70px) 6%;
+  border-radius: 40px;
+}
+.drawing {color: #776a74; width: 154px; margin: 0 auto 12px}
+.venue .scriptTitle {font-size: clamp(53px,5.7vw,71px)}
+.venue h3 {font-size: clamp(30px, 3vw, 38px); line-height: 1.03; margin: 18px auto 13px; max-width: 10em; text-wrap: balance}
+.venue address {font-size: clamp(21px,2.1vw,24px); font-style: normal; line-height: 1.25; max-width: 16em; text-wrap: balance; margin: auto}
+.when {display: grid; justify-items: center; gap: 14px; margin-top: 25px}
+.when p {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(19px,2.1vw,24px);
+  font-weight: 600;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.when svg {color: var(--rose); flex: none}
+.when .time {
+  font-size: 26px;
+  font-variant-numeric: lining-nums;
+  padding: 6px 21px;
+  background: var(--blush);
+  border-radius: 36px;
+}
+.venue .action {margin-top: 25px}
+
+/* Dos piezas de papel y un sello recortado. Toda la composición escala con su contenedor. */
+.dress {position: relative; padding: clamp(45px,6vw,74px) 0 clamp(55px,7vw,88px)}
+.stationery {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  width: min(92%,510px);
+  aspect-ratio: 1 / 1.16;
+}
+.attireNote,.attireSketch {
+  position: absolute;
+  background: var(--paper) url('/images/papel.svg');
+  box-shadow: 0 10px 23px #73485b26, 0 2px 6px #73485b19;
+  border-radius: 3px;
+}
+.attireNote {
+  left: 2.5%;
+  width: 65%;
+  top: 4%;
+  height: 45%;
+  padding: 5% 2.5% 0;
+  rotate: -5deg;
+  z-index: 1;
+}
+.attireNote h3 {
+  color: var(--rose);
+  font: 600 clamp(24px,7.5vw,43px)/1.04 var(--serif);
+  font-size: 8.6cqi;
+  text-transform: uppercase;
+  letter-spacing: .085em;
+  padding-left: .085em;
+}
+.attireNote p {
+  font-size: clamp(16px,5vw,28px);
+  font-size: 6.05cqi;
+  line-height: 1.22;
+  font-weight: 600;
+  margin: 2.7% auto 0;
+}
+.swatches {display: flex; justify-content: center; gap: 5%; margin-top: 4.5%}
+.swatches i {width: 8%; aspect-ratio: 1; border-radius: 50%; background: #403e43}
+.swatches i:nth-child(2) {background: #57535b}
+.swatches i:nth-child(3) {background: #76707b}
+.attireSketch {
+  top: 33%;
+  right: 2.8%;
+  height: 64%;
+  width: 57%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 3.7% 5.5%;
+  rotate: 5deg;
+  --lag: .12s;
+}
+.attireSketch img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.32);
+}
+.seal {
+  position: absolute;
+  top: 32%;
+  left: 13%;
+  z-index: 2;
+  width: 52%;
+  aspect-ratio: 220 / 134;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--paper);
+  filter: drop-shadow(0 5px 7px #533b4b47);
+  --lag: .22s;
+}
+.seal svg {position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; fill: #635b65}
+.seal span:first-of-type {
+  font: 400 clamp(25px,8vw,45px)/1.04 var(--script);
+  font-size: 9.3cqi;
+  padding-right: .07em;
+}
+.seal span:last-child {
+  font: 600 clamp(13px,4.2vw,24px)/1.32 var(--serif);
+  font-size: 4.85cqi;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  padding-left: .085em;
+  color: #ffedf5;
+}
+.dressFly {top: 70%; left: 10%; width: 19%; --angle: -24deg; animation: flutter 6s ease-in-out infinite}
+.dressFlowers {
+  position: absolute;
+  z-index: 2;
+  width: 35%;
+  height: auto;
+  right: -3.2%;
+  bottom: -4%;
+  transform: rotate(182deg);
+  pointer-events: none;
+}
+
+/* Las seis fotos se abren en el visor nativo de diálogo */
+.album {
+  position: relative;
+  isolation: isolate;
+  padding: 78px 7% 54px;
+  background: var(--paper);
+  border-radius: 50% 50% 42px 42px / var(--curve) var(--curve) 42px 42px;
+  box-shadow: var(--shadow);
+}
+.album .scriptTitle {margin: 18px auto 48px}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(25px,4vw,48px) clamp(21px,3.2vw,44px);
+  margin: 0 auto 58px;
+}
+.print {
+  position: relative;
+  display: block;
+  padding: clamp(7px,1.15vw,13px);
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 6px 16px #784c641b, 0 1px 3px #784c641c;
+  transform: rotate(var(--turn, -3deg));
+  transition: transform .38s ease, box-shadow .38s ease;
+}
+.print::before {
+  content: '';
+  position: absolute;
+  width: 37%;
+  height: 8.5%;
+  background: url('/images/papel.svg'), #f7caddb3;
+  left: 31.5%;
+  top: -4%;
+  z-index: 1;
+  transform: rotate(-5deg);
+  clip-path: polygon(0 0,100% 0,98% 18%,100% 32%,98% 50%,100% 64%,98% 80%,100% 100%,0 100%,2% 80%,0 66%,2% 50%,0 33%,2% 13%);
+}
+.gallery>div:nth-child(even) {--turn: 3deg}
+.gallery>div:nth-child(even) .print::before {transform: rotate(5deg);background-color:#dfdbe3ac}
+.gallery>div:nth-child(3) {--turn: -1.7deg}
+.picture {display: block;aspect-ratio: 4/5;overflow: hidden;position: relative;background: var(--pearl)}
+.picture img {display: block;width: 100%;height: 100%;object-fit: cover}
+.caption {display: block;color: var(--rose);font: 400 clamp(26px, 3vw, 36px)/1.1 var(--script);padding: .44em 0 .06em}
+.expand {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  aspect-ratio: 1;
+  color: var(--rose);
+  background: #fff8fbd9;
+  border-radius: 50%;
+}
+@media (hover:hover) {
+  .print:hover {transform: translateY(-5px) rotate(0) scale(1.045);box-shadow: 0 14px 25px #784c642b}
+}
+.viewer {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  background: transparent;
+  overflow: visible;
+  margin: auto;
+  outline: none;
+}
+.viewer::backdrop {background:#3c343dd6;backdrop-filter:blur(8px)}
+.viewBody {position:relative;max-width:100%;background:var(--paper);border-radius:4px;padding:10px;animation:enter .32s ease-out}
+.viewBody img {
+  margin: auto;
+  min-width: min(280px, 78vw);
+  width: auto;
+  max-width: min(89vw, 920px);
+  object-fit: contain;
+  height: auto;
+  max-height: 73vh;
+  max-height: calc(100dvh - 152px);
+  touch-action: pan-y pinch-zoom;
+  animation: enter .3s both;
+}
+.viewerBar {display: flex;justify-content: space-between;align-items: center;padding: 14px 1% 4px;gap: 6px}
+.viewerBar p {font: 400 clamp(24px,4vw,36px)/1.2 var(--script);color: var(--rose)}
+.viewerBar small {display: block;font: 600 11px var(--sans);margin: 8px 0 2px;letter-spacing: .12em;color: var(--ink)}
+.viewer button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pearl);
+}
+.viewer button:hover {background: var(--blush)}
+.close {position: absolute;right: 12px;top: 12px;z-index: 1;box-shadow: 0 3px 8px #66505a20}
+
+/* Confirmación y pase para adultos */
+.attendance {position: relative; padding-top: clamp(52px, 7vw, 88px)}
+.rsvpCard {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  position: relative;
+  padding: 58px 4.5%;
+  gap: 4%;
+  background: var(--paper);
+  border-radius: 40px;
+  box-shadow: var(--shadow);
+}
+.rsvpTitle {min-width: 0}
+.rsvpBody {position: relative; z-index: 2}
+.attendance .scriptTitle {font-size: clamp(48px,5vw,65px); line-height: 1.05; max-width: 7em; margin: auto}
+.pair {position: relative; width: min(86%,315px); margin: 0 auto 14px; pointer-events: none}
+.pair > svg {display: block; width: 100%; overflow: visible}
+.trail {stroke: #b9aab4; stroke-width: 1.7; stroke-dasharray: 1 6}
+.glimmer {transform-origin: center; transform-box: fill-box; animation: glint 3s ease-in-out infinite}
+.glimmer:nth-child(even) {animation-delay: -1.6s}
+.pairFirst,.pairSecond {position: absolute; top: 9%; width: 27%; animation: flutter 5.6s ease-in-out infinite}
+.pairFirst {left: 15%; --angle: -20deg}
+.pairSecond {right: 15%; --angle: 20deg; animation-delay: -2.8s}
+.pairSecond .wing {animation-delay: -1.3s}
+@keyframes flutter {
+  0%,100% {translate: 0 1%; rotate: var(--angle)}
+  50% {translate: 2% -14%; rotate: calc(var(--angle) + 8deg)}
+}
+@keyframes glint {0%,100% {opacity: .45; scale: .64} 50% {opacity: 1; scale: 1.12}}
+.ticket {
+  position: relative;
+  margin: 0 auto 26px;
+  width: min(94%,415px);
+  padding: 22px 14px;
+  border-radius: 20px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  background: #fce2ed;
+}
+.ticket::before,.ticket::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: calc(50% - 16px);
+  width: 16px;
+  height: 32px;
+  border-radius: 0 22px 22px 0;
+  background: var(--paper);
+}
+.ticket::after {right: -1px; left: auto; transform: rotate(180deg)}
+.ticket svg,.ticket strong {color: var(--rose)}
+.ticket strong {font: 600 76px/1 var(--serif); font-variant-numeric: lining-nums}
+.ticketLabel {font-size: 31px; font-weight: 600; line-height: 1.1}
+.ticketText {width: 88%; max-width: 16em; font-size: 22px; line-height: 1.25; text-wrap: balance}
+.ticket .smallCaps {font-size: 11px; letter-spacing: .12em; background: var(--paper); margin-top: 7px}
+.footer {
+  position: relative;
+  isolation: isolate;
+  padding: 141px 0 95px;
+  margin-bottom: -32px;
+}
+.footer p:first-of-type {font: 500 italic 32px/1.2 var(--serif)}
+.sign {font-size: clamp(48px, 6.6vw, 76px); margin: 12px auto}
+.endLeft,.endRight {width: 33%; bottom: -6%; z-index: -1}
+.endLeft {left: -9%; transform: scaleY(-1)}
+.endRight {right: -9%; transform: rotate(180deg)}
+.farewellButterfly {top: 74px; left: calc(50% - 34px); width: 68px; --angle: -12deg; animation: fly 9s ease-in-out infinite}
+
+/* Teléfonos y tabletas */
+@media (min-width: 821px) and (max-height: 790px) {
+  .page {padding-top: 21px}
+  .cover {padding-block: 26px 60px}
+  .crown {width: 67px}
+  .xv {font-size: 107px}
+  .names {font-size: min(7.8vw,81px); margin-top: 13px}
+  .date {margin: 12px auto 18px}
+  .date b {font-size: 66px}
+  .scene {width: 100%}
+}
+@media (min-width: 821px) and (max-width: 965px) {
+  .dateScene {padding-inline: 4%; gap: 3%; grid-template-columns: 1fr 1fr}
+  .units {gap: 6px}
+  .units span {font-size: 9px}
+  .cover {padding-inline: 3%}
+  .rsvpBody .action {padding-inline: 18px; font-size: 11px}
+}
+@media (max-width: 820px) {
+  .page {--sheet: 576px; --outer: clamp(10px,3vw,24px); --curve: clamp(48px,14vw,78px); padding-top: max(18px,env(safe-area-inset-top))}
+  .musicDock {top: max(9px,env(safe-area-inset-top)); right: max(9px,env(safe-area-inset-right))}
+  .music {min-height: 44px; font-size: 10px; gap: 7px; padding: 0 13px}
+  .action {min-height: 50px; padding-inline: 24px; font-size: clamp(11px,2.8vw,12px); letter-spacing: .08em; gap: 9px}
+  .scriptTitle {font-size: clamp(45px,12.5vw,65px)}
+  .smallCaps {letter-spacing: .16em; font-size: 11px}
+  .intro {border-radius: 26px 26px 50% 50% / 26px 26px var(--curve) var(--curve)}
+  .cover {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: 'title' 'scene' 'date';
+    align-content: space-evenly;
+    min-height: min(95svh,1070px);
+    padding: clamp(35px,5svh,62px) 3% clamp(46px,6svh,74px);
+  }
+  .titleBlock {min-width: 0}
+  .crown {width: clamp(61px,min(18vw,9svh),88px); margin-bottom: 4px}
+  .overline {font-size: clamp(11px,3vw,15px); letter-spacing: .24em}
+  .xv {font-size: clamp(84px,min(26vw,12.8svh),137px); margin-top: 2px}
+  .names {
+    font-size: clamp(35px,min(12.2vw,6.9svh),72px);
+    margin: clamp(18px,2.7svh,34px) auto 0;
+    line-height: 1.13;
+    -webkit-text-stroke: .29px;
+    white-space: nowrap;
+    width: max-content;
+    max-width: 100%;
+  }
+  .names > span,.names .and {display: inline; padding: 0; margin: 0}
+  .names .and {font-size: .8em}
+  .names .and::before,.names .and::after {display: none}
+  .scene {margin: clamp(14px,2.5svh,26px) auto 0; width: min(99%,44svh,475px); aspect-ratio: 1 / .76}
+  .sisters {width: 94%; left: 3%; bottom: 0}
+  .arch {inset: 1% 13% 1%}
+  .garland {transform: none}
+  .topFlowers {width: 44%; top: -1%; left: -3%}
+  .bottomFlowers {width: 34%; right: -4%; bottom: 0}
+  .flyLeft {top: 32%; left: 6%; width: 16%}
+  .flyRight {top: 19%; right: 10%; width: 15%}
+  .flySmall {top: 34%; right: 19%; width: 8%}
+  .coverEnd {width: 100%}
+  .date {width: min(98%,416px); margin: clamp(15px,2.5svh,24px) auto clamp(21px,3.3svh,30px); gap: 6px 10px}
+  .date b {font-size: clamp(58px,min(17vw,8.4svh),82px)}
+  .date span {font-size: clamp(18px,5.4vw,28px); letter-spacing: .02em}
+  .date em {font-size: clamp(23px,6vw,28px)}
+  .dateScene,.families,.rsvpCard {grid-template-columns: minmax(0,1fr)}
+  .dateScene {padding: calc(var(--curve) + 70px) 4% calc(var(--curve) + 76px); gap: 36px}
+  .tulle {object-position: 36% center}
+  .calendar {width: min(94%,405px); margin: 0 auto; padding: 24px 6% 28px; border-radius: 44px 16px}
+  .calendar h2 {font-size: clamp(34px,9.1vw,44px)}
+  .month {margin: 17px auto 0; font-size: clamp(21px,5.9vw,28px); gap: 7px 0}
+  .month b {font-size: 12px}
+  .countdown .scriptTitle {margin-bottom: 14px}
+  .units {max-width: 430px; gap: clamp(5px,1.7vw,12px)}
+  .units div {padding: 19px 0}
+  .units strong {font-size: clamp(36px,10.6vw,54px)}
+  .units span {font-size: clamp(9px,2.46vw,12px); letter-spacing: -.01em}
+  .family {padding: 57px 5% 70px}
+  .tiara {width: 99px}
+  .phrase {margin-bottom: 27px}
+  .phrase p {font-size: clamp(23px,5.95vw,29px); line-height: 1.29; text-wrap: pretty; padding-inline: 2%}
+  .phrase .jewel {margin-top: 26px}
+  .families {gap: 90px}
+  .group .scriptTitle {font-size: clamp(41px,11vw,55px); margin-bottom: 9px}
+  .group p {font-size: clamp(22px,5.9vw,27px)}
+  .kinButterfly {width: 48px; top: calc(50% - 10px); left: calc(50% - 24px)}
+  .familySprig {width: 33%; right: -11%; top: 6%}
+  .secondSprig {width: 35%; bottom: -3%; left: -5%}
+  .occasion {padding-top: 32px}
+  .reception {padding: 36px 5% 40px; border-radius: 32px}
+  .drawing {width: 139px}
+  .venue h3 {font-size: clamp(30px,7.6vw,35px); margin-top: 16px}
+  .venue address {font-size: clamp(21px,5.5vw,24px)}
+  .when p {font-size: clamp(18px,4.9vw,23px); gap: 6px}
+  .when .time {font-size: 24px; padding: 6px 19px}
+  .album {padding: 60px 5.5% 34px}
+  .album .scriptTitle {font-size: clamp(40px,11vw,59px); margin: 16px 0 34px}
+  .gallery {grid-template-columns: repeat(2,minmax(0,1fr)); gap: 29px 6%; margin-bottom: 38px}
+  .caption {font-size: clamp(19px,5.2vw,31px); display: grid; align-content: center; min-height: 2em}
+  .print {padding: 6px}
+  .expand {width: 24px; bottom: 4px; right: 4px}
+  .attendance {padding-top: 45px}
+  .rsvpCard {gap: 0; padding: 32px 4% 40px; border-radius: 34px}
+  .pair {width: min(80%,260px); margin-bottom: 12px}
+  .attendance .scriptTitle {font-size: clamp(47px,12vw,63px)}
+  .ticket {width: 95%; margin-block: 22px}
+  .ticketLabel {font-size: clamp(25px,7vw,31px)}
+  .ticketText {font-size: 21px}
+  .ticket .smallCaps {font-size: 10px; letter-spacing: .06em; padding-inline: 11px}
+  .rsvpBody .action {padding-inline: 17px; letter-spacing: .05em; font-size: clamp(10px,2.9vw,12px)}
+  .footer {padding: 116px 0 93px}
+  .footer p:first-of-type {font-size: 27px}
+  .sign {font-size: clamp(35px,10.6vw,59px)}
+  .farewellButterfly {width: 56px; left: calc(50% - 28px); top: 56px}
+  .endLeft,.endRight {width: 43%; bottom: -3%}
+}
+@media (max-width:820px) and (max-height:730px) {
+  .cover {padding-block: 30px 42px}
+  .scene {width: min(93%,42svh); margin-top: 12px}
+  .date {margin-block: 12px 16px}
+  .crown {width: 54px}
+  .names {margin-top: 14px}
+  .xv {font-size: min(24vw,12svh)}
+  .coverEnd .action {min-height: 46px; padding-block: 10px}
+}
+@media (max-width: 360px) {
+  .page {--outer: 8px}
+  .music {padding-inline: 11px; gap: 6px; font-size: 9px}
+  .group .scriptTitle {font-size: 37px}
+  .group p {font-size: 20px}
+  .calendar {width: 99%; padding-inline: 4%}
+  .month {font-size: 20px}
+  .rsvpBody .action {letter-spacing: .03em; padding-inline: 12px}
+  .gallery {column-gap: 5%; row-gap: 22px}
+  .caption {font-size: 17px}
+  .units span {font-size: 8.7px}
+  .ticketText {font-size: 19px}
+  .date {gap: 5px 7px}
+}
+@media (max-width: 820px) and (orientation: landscape) and (max-height: 540px) {
+  .cover {padding-top: 32px}
+  .scene {width: 67%}
+  .names {font-size: clamp(36px,10vw,60px)}
+  .xv {font-size: 90px}
+}
+
+/* Dos mariposas acompañan el primer desplazamiento hasta el calendario. */
+.flight {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  animation: departure 2.85s linear both;
+}
+.flight .butterfly {
+  position: absolute;
+  width: clamp(42px,7vw,83px);
+  left: 50%;
+  top: 85%;
+  --way: 1;
+  animation: journey 2.65s ease-in-out both;
+}
+.flight .butterfly + .butterfly {
+  width: clamp(34px,5vw,63px);
+  --way: -1;
+  animation-delay: .18s;
+}
+.flight .wing {animation-duration: .91s}
+@keyframes departure {0%,100% {opacity: 0} 10%,80% {opacity: 1}}
+@keyframes journey {
+  0% {transform: translate(-50%,0) rotate(0)}
+  27% {transform: translate(calc(var(--way) * 28vw - 50%),-24vh) rotate(calc(var(--way) * 36deg))}
+  54% {transform: translate(calc(var(--way) * 38vw - 50%),-41vh) rotate(calc(var(--way) * -12deg))}
+  82% {transform: translate(calc(var(--way) * 31vw - 50%),-68vh) rotate(calc(var(--way) * 19deg))}
+  100% {transform: translate(calc(var(--way) * 48vw - 50%),-99vh) rotate(calc(var(--way) * 12deg))}
+}
+@media (prefers-reduced-motion:reduce) {.flight {display: none}}
+@media (max-width:360px) and (max-height:600px) {
+  .cover {padding-block: 28px 36px}
+  .scene {width: min(94%,40svh)}
+  .date {margin-block: 9px 14px}
+  .coverEnd .action {padding-block: 9px; min-height: 44px}
+}
+
+/* La página es legible incluso sin animaciones. Se respeta el ajuste de movimiento del dispositivo. */
+@media (prefers-reduced-motion:no-preference) {
+  .ready [data-reveal]:not(.inView):not(:focus-within) {opacity: 0}
+}
+.inView {animation: rise 1s var(--lag,0s) var(--ease) both}
+.inView[data-reveal="left"] {animation-name: leftIn}
+.inView[data-reveal="right"] {animation-name: rightIn}
+.inView[data-reveal="bloom"] {animation-name: enter}
+.inView .tiara {animation: blossom 1.2s both}
+.inView .drawing {animation: enter 1.1s .08s var(--ease) both}
+.inView .month span {animation: rise .7s .15s var(--ease) both}
+.inView .month span:nth-child(n+15) {animation-delay: .23s}
+.inView .month span:nth-child(n+22) {animation-delay: .31s}
+.inView .month span:nth-child(n+29) {animation-delay: .39s}
+@keyframes rise {
+  from {opacity: 0; transform: translateY(38px)}
+  to {opacity: 1; transform: none}
+}
+@keyframes enter {
+  from {opacity: 0; transform: scale(.89) translateY(26px)}
+  to {opacity: 1; transform: none}
+}
+@keyframes leftIn {
+  from {opacity: 0; transform: translate(-44px,23px) rotate(-2deg)}
+  to {opacity: 1; transform: none}
+}
+@keyframes rightIn {
+  from {opacity: 0; transform: translate(44px,23px) rotate(2deg)}
+  to {opacity: 1; transform: none}
+}
+@keyframes letter {from {opacity: 0; translate: -20% 5%} to {opacity: 1; translate: 0}}
+@keyframes blossom {from {opacity: 0; scale: .68} to {opacity: 1; scale: 1}}
+@keyframes tick {from {opacity: .85; translate: 0 -3px} to {opacity: 1; translate: 0}}
+@keyframes heartbeat {0%,60%,100% {transform: scale(.98)} 70% {transform: scale(1.13)} 83% {transform: scale(1.02)} 90% {transform: scale(1.08)}}
+@keyframes wingbeat {
+  0%,38%,74%,100% {transform: scaleX(1)}
+  9%,48% {transform: scaleX(.35)}
+  18%,56%,84% {transform: scaleX(.94)}
+  25%,64%,92% {transform: scaleX(.65)}
+}
+@keyframes fly {
+  0%,100% {transform: translate(0,0) rotate(var(--angle))}
+  21% {transform: translate(32%,-34%) rotate(calc(var(--angle) + 15deg))}
+  52% {transform: translate(10%,-97%) rotate(calc(var(--angle) - 6deg))}
+  76% {transform: translate(-24%,-45%) rotate(calc(var(--angle) - 17deg))}
+}
+@keyframes glow {0%,100% {opacity: .25; transform: scale(.65)} 50% {opacity: 1; transform: scale(1.18)}}
+@keyframes sway {0%,100% {transform: rotate(-9deg)} 50% {transform: rotate(12deg)}}
+@keyframes float {0%,100% {transform: translate(-4px,12px); opacity: .48} 50% {transform: translate(6px,-15px); opacity: .9}}

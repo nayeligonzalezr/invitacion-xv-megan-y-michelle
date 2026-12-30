@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Boletos · Megan y Michelle</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;display:grid;min-height:100svh;place-items:center;padding:24px 14px;background:#fbe3ec;color:#514d51;font:16px/1.55 system-ui,sans-serif}
+    main{width:min(100%,540px);padding:clamp(20px,6vw,42px);border-radius:28px;background:#fffafd;box-shadow:0 20px 65px #88506819}
+    header{text-align:center}h1{margin:2px 0 16px;color:#95536a;font:italic clamp(31px,6vw,42px)/1.2 Georgia,serif}
+    h2{font:normal 24px Georgia,serif;margin:24px 0 8px}p{margin:6px 0 16px}small{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+    label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+    input,textarea,button,a{border-radius:7px;padding:11px 12px;color:inherit;font:inherit;border:0;background:#f5eff3;width:100%;line-height:1.4}
+    textarea{resize:vertical;display:block;font-size:14px}button,a{background:#f8d6e4;color:#64374a;border-radius:28px;cursor:pointer;text-align:center;margin-top:14px;font-weight:600}
+    button:hover,a:hover{background:#f2c4d7}a{display:block;text-decoration:none;background:#f5eff3}.actions{display:flex;gap:10px}.tip{font-size:14px;margin:16px 0 0}
+    #status{color:#873856;margin-top:10px;font-weight:600;font-size:14px}output{display:block}details{margin-top:18px;padding:15px 0 4px;font-size:14px}
+    summary{cursor:pointer;font-weight:600}code{overflow-wrap:anywhere}
+    [hidden]{display:none!important}.trial{display:flex;align-items:center;gap:8px;font-weight:500}
+    input[type=checkbox]{width:18px;height:18px;accent-color:#95536a;margin:0}
+    #base:disabled{opacity:.6;background:#efeef0}
+  </style>
+</head>
+<body>
+<main>
+  <header><small>XV años · Uso privado</small><h1>Megan y Michelle</h1></header>
+  <p>Crea un enlace corto por familia y guarda el folio con el nombre del invitado.</p>
+  <form id="form">
+    <label class="trial"><input id="trial" type="checkbox"> Probar en mi computadora antes de publicar</label>
+    <label for="base">Dirección de la invitación publicada</label>
+    <input type="url" id="base" placeholder="https://…" required autocomplete="off" spellcheck="false">
+    <label for="count">Cantidad de boletos para adultos</label>
+    <input type="number" min="1" max="99" step="1" inputmode="numeric" id="count" required placeholder="Del 1 al 99">
+    <button type="submit" id="make">Crear enlace</button>
+  </form>
+  <section id="result" hidden>
+    <h2 id="total"></h2><p id="folio"></p>
+    <label id="linkLabel" for="link">Enlace para el invitado</label>
+    <textarea id="link" rows="2" readonly></textarea>
+    <div class="actions">
+      <button type="button" id="copy">Copiar enlace</button>
+      <a id="test" target="_blank" rel="noopener noreferrer">Ver pase</a>
+    </div>
+  </section>
+  <output id="status" aria-live="polite"></output>
+  <p class="tip">Usa siempre el mismo archivo y navegador. Antes de cambiar de equipo, guarda un respaldo e impórtalo en el otro equipo para evitar repetir pases.</p>
+  <details>
+    <summary>Respaldar los pases usados</summary>
+    <p>Este navegador recuerda qué códigos ya usaste. Las pruebas locales se reservan aparte. Los respaldos se combinan al importarlos.</p>
+    <button type="button" id="save">Guardar respaldo</button>
+    <label for="restore">Importar respaldo de esta versión</label>
+    <input type="file" id="restore" accept=".json,application/json">
+    <p id="feedback" role="status"></p>
+  </details>
+  <details>
+    <summary>Si necesitas cambiar la cantidad</summary>
+    <p>Antes de enviar, escribe el total correcto y crea el enlace de nuevo. Si ya lo enviaste, generar otro no cancela el anterior. Para actualizar el mismo enlace, entrega a quien publica la web el folio y el nuevo total. El folio es de uso interno y se muestra únicamente en este generador.</p>
+  </details>
+</main>
+<script>
+  // El archivo completo es privado y funciona sin servidor.
+  const { series, tokens } = __RESERVAS__
+  const el = id => document.getElementById(id)
+  const show = message => { el('status').textContent = message }
+  const storageKey = 'megan-michelle-' + series
+  const used = new Set()
+  let persistent = true
+  let generating = false
+  function merge(data) {
+    if (data.series !== series || !Array.isArray(data.used)) throw Error()
+    for (const key of data.used) {
+      if (typeof key !== 'string' || !/^[1-9]\d?:[1-9]\d{0,2}$/.test(key)) throw Error()
+      const [count, index] = key.split(':')
+      if (!tokens[count]?.[index]) throw Error()
+    }
+    for (const key of data.used) used.add(key)
+  }
+  function read() {
+    try {
+      const saved = localStorage.getItem(storageKey)
+      if (saved) merge(JSON.parse(saved))
+    } catch { persistent = false }
+  }
+  const backup = () => JSON.stringify({series, used:[...used]})
+  function store() {
+    try { localStorage.setItem(storageKey, backup()) }
+    catch { persistent = false }
+  }
+  el('save').addEventListener('click', () => {
+    read()
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([backup()], {type:'application/json'}))
+    a.download = 'pases-usados-megan-michelle.json'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+    el('feedback').textContent = 'Respaldo con ' + used.size + ' pases usados.'
+  })
+  el('restore').addEventListener('change', async event => {
+    const file = event.target.files[0]
+    if (!file) return
+    try {
+      if (file.size > 300000) throw Error()
+      read()
+      merge(JSON.parse(await file.text()))
+      store()
+      el('feedback').textContent = 'Listo. Hay ' + used.size + ' códigos marcados como usados.' +
+        (persistent ? '' : ' Guarda un respaldo antes de cerrar.')
+    } catch {
+      el('feedback').textContent = 'Selecciona un respaldo válido de esta misma serie.'
+    }
+    event.target.value = ''
+  })
+
+  function clearResult() {
+    el('result').hidden = true
+    el('link').value = ''
+    el('test').removeAttribute('href')
+    show('')
+  }
+  function updateMode() {
+    const trial = el('trial').checked
+    el('base').disabled = trial
+    el('make').textContent = trial ? 'Crear pase de prueba' : 'Crear enlace'
+    for (const id of ['linkLabel', 'link', 'copy']) el(id).hidden = trial
+    clearResult()
+  }
+  el('trial').addEventListener('change', updateMode)
+  updateMode()
+  el('form').addEventListener('input', clearResult)
+  el('form').addEventListener('submit', async event => {
+    event.preventDefault()
+    if (generating) return
+    clearResult()
+    const count = el('count').valueAsNumber
+    const base = el('base').value.trim()
+    if (!Number.isInteger(count) || count < 1 || count > 99) return show('Usa un número entero de 1 a 99.')
+    let url
+    const trial = el('trial').checked
+    if (trial) {
+      url = new URL('../Megan-y-Michelle.html', location.href)
+    } else try {
+      url = new URL(base)
+      if (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname))) throw Error()
+      if (url.username || url.password) throw Error()
+      url.pathname = url.pathname.replace(/\/index\.html$/i, '/')
+    } catch {
+      return show('Pega la dirección completa de la invitación. Debe comenzar con https://')
+    }
+    try {
+      generating = true
+      read()
+      const available = tokens[count].map((_, i) => i).filter(i => i > 0 && !used.has(count + ':' + i))
+      if (!trial && !available.length) return show('Ya utilizaste todos los pases de esta cantidad. Contacta a quien publica la invitación.')
+      const index = trial ? 0 : available[crypto.getRandomValues(new Uint32Array(1))[0] % available.length]
+      const token = tokens[count][index]
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)))
+      const id = Array.from(digest.slice(0,6), x => x.toString(16).padStart(2,'0')).join('').toUpperCase()
+      if (trial !== el('trial').checked || base !== el('base').value.trim() || count !== el('count').valueAsNumber) return
+      url.hash = ''
+      url.search = ''
+      url.searchParams.set('p',token)
+      if (!trial) {
+        read()
+        if (used.has(count + ':' + index)) return show('Este pase ya se usó en otra pestaña. Crea uno nuevo.')
+        used.add(count + ':' + index)
+        store()
+      }
+      el('link').value = url.href
+      el('test').href = url.href
+      el('total').textContent = count + (count === 1 ? ' boleto para adulto' : ' boletos para adultos')
+      el('folio').textContent = 'Folio ' + id
+      el('result').hidden = false
+      const message = persistent ? 'Comprueba el enlace antes de enviarlo.' : 'Guarda un respaldo antes de cerrar. Tu navegador no conserva los pases usados.'
+      show(trial ? 'Abre Ver pase para revisar el diseño. Esta prueba es local.' : message)
+    } catch {
+      show('Abre el HTML privado directamente desde tu computadora en un navegador actualizado.')
+    } finally { generating = false }
+  })
+  el('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(el('link').value)
+      show('Enlace copiado.')
+    } catch {
+      el('link').focus()
+      el('link').select()
+      show('Enlace seleccionado. Usa la opción Copiar de tu dispositivo.')
+    }
+  })
+</script>
+</body>
+</html>

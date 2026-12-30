@@ -1,0 +1,5 @@
+La invitación ya incluye Pinyon Script, Cormorant Garamond y Montserrat.
+
+Si quieres otra firma para los nombres de la portada, coloca aquí RomanceDelighter.ttf
+o Moduley.otf y reinicia Vite. Si están ambas se usa Romance Delighter.
+Revisa el ajuste de los nombres después de cambiar la tipografía.
