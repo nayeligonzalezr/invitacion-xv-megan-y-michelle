@@ -9,7 +9,7 @@ const start = Date.parse(iso)
 test('La recepción se muestra en la hora de Hidalgo', () => {
   const date = localDate({iso, timeZone:'America/Mexico_City'})
   assert.equal(date.full, 'Sábado 6 de febrero de 2027')
-  assert.equal(date.time, '7:00 p. m.')
+  assert.equal(date.time, '6:15 p. m.')
   assert.equal(date.day, '06')
   assert.equal(new Date(start).toISOString(), '2027-02-07T01:00:00.000Z')
 })

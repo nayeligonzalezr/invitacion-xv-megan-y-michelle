@@ -1,6 +1,6 @@
 # Megan y Michelle · Nuestros XV años
 
-Sábado 6 de febrero de 2027 a las 7:00 p. m. en el Salón Hacienda Santa Cecilia, Hidalgo. La invitación usa React 19, Vite y CSS Modules. La versión 3 reúne la web pública y su código fuente en esta carpeta. El generador se conserva por separado.
+Sábado 6 de febrero de 2027 a las 6:15 p. m. en el Salón Hacienda Santa Cecilia, Hidalgo. La invitación usa React 19, Vite y CSS Modules. La versión 3 reúne la web pública y su código fuente en esta carpeta. El generador se conserva por separado.
 
 ## Abrir el proyecto
 
